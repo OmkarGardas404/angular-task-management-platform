@@ -7,11 +7,11 @@ import {
   FormGroup,
 } from '@angular/forms';
 import { AuthService } from '../../../core/services/auth.service';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, NgIf],
+  imports: [ReactiveFormsModule, NgIf, RouterLink],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
 })
@@ -25,14 +25,14 @@ export class LoginComponent implements OnInit {
   ) {}
   ngOnInit(): void {
     this.loginForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required]],
+      username: ['', [Validators.required,]],
+      password: ['', [Validators.required, Validators.minLength(6)]],
     });
   }
   onLogin() {
-    const { email, password } = this.loginForm.value;
-    console.log(email, password)
-    this.auth.login(email, password).subscribe({
+    const { username, password } = this.loginForm.value;
+    console.log(username, password)
+    this.auth.login(username, password).subscribe({
       next: (user) => this.route.navigate(['/dashboard']),
       error: (err) => this.error = 'Login failed: ' + (err.error?.message || "Unkown error")
     })

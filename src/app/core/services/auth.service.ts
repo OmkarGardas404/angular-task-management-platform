@@ -23,10 +23,10 @@ export class AuthService {
     }
   }
 
-  login(email: string, password: string): Observable<User> {
+  login(username: string, password: string): Observable<User> {
     return this.http
       .post<User>('https://dummyjson.com/auth/login', {
-        username: email,
+        username,
         password,
       })
       .pipe(

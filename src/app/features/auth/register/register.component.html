@@ -1,1 +1,38 @@
-<p>register works!</p>
+<div class="center-container">
+    
+  <form
+    action
+    class="card-form"
+    [formGroup]="registerForm"
+    (ngSubmit)="onRegister()"
+  >
+  <h1>Register.</h1>
+    <label
+      >Email:
+      <input type="email" formControlName="email" placeholder="abc@gmail.com"
+    /></label>
+    <div
+      *ngIf="
+        registerForm.get('email')?.invalid && registerForm.get('email')?.touched
+      "
+      class="form-error"
+    >
+      Invalid Email
+    </div>
+    <label
+      >Password: <input type="password" formControlName="password"
+    /></label>
+    <div
+      *ngIf="
+        registerForm.get('password')?.invalid &&
+        registerForm.get('password')?.touched
+      "
+      class="form-error"
+    >
+      Password must be 6 characters
+    </div>
+    <button type="submit" [disabled]="registerForm.invalid">Register</button>
+    <div *ngIf="error" class="error">{{ error }}</div>
+    <div>Already have an account?<a routerLink="/login">Login</a></div>
+  </form>
+</div>
