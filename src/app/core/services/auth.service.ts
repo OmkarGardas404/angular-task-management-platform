@@ -23,10 +23,39 @@ export class AuthService {
     }
   }
 
-  login(email: string, password: string): Observable<User> {
-    return this.http.post<User>('https://dummyjson.com/auth/login', {username:email, password}).pipe(tap(user => {
-      localStorage.setItem('user', JSON.stringify(user));
-      this._userSubject.next(user);
-    }), map(user => user))
+  login(username: string, password: string): Observable<User> {
+    return this.http
+      .post<User>('https://dummyjson.com/auth/login', {
+        username,
+        password,
+      })
+      .pipe(
+        tap((user) => {
+          localStorage.setItem('user', JSON.stringify(user));
+          this._userSubject.next(user);
+        }),
+        map((user) => user)
+      );
+  }
+  register(email: string, password: string): Observable<User> {
+    return this.http
+      .post<User>('https://dummyjson.com/auth/add', { email, password })
+      .pipe(
+        tap((user) => {
+          localStorage.setItem('user', JSON.stringify(user));
+          this._userSubject.next(user);
+        }),
+        map((user) => user)
+      );
+  }
+  logout(): void {
+    localStorage.removeItem('user');
+    this._userSubject.next(null);
+  }
+  get user$(): Observable<User | null> {
+    return this._userSubject.asObservable()
+  }
+  isAuthenticated(): boolean {
+    return !!localStorage.getItem('user');
   }
 }
