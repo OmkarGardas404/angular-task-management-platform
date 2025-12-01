@@ -1,1 +1,9 @@
-<p>task-list works!</p>
+<h2>Tasks</h2>
+<button>Add Task</button>
+<ul>
+    <li *ngFor="let task of tasks">
+        {{task.todo}}
+        <button>Edit</button>
+        <button>Delete</button>
+    </li>
+</ul>

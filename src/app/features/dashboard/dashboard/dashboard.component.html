@@ -1,7 +1,6 @@
-<div>
-    <h1>Dashboard</h1>
-    <div *ngIf="user$ | async as user" >
-        Welcome, {{user.email}}
-    </div>
-    <button (click)="logout()">Logout</button>
-</div>
+<main>
+  <h1>Welcome to your Dashboard</h1>
+  <div *ngIf="user$ | async as user">
+    Hello, {{ user.username?.toUpperCase() }}
+  </div>
+</main>
