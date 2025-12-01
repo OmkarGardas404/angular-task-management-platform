@@ -1,0 +1,18 @@
+<header class="header">
+  <div class="heading">Task Manager</div>
+  <nav>
+    <a routerLink="/dashboard">Dashboard</a>
+    <a routerLink="/tasks">Tasks</a>
+    <a routerLink="/categories">Categories</a>
+    <a routerLink="/profile">Profile</a>
+  </nav>
+  <div class="user-actions" *ngIf="authService.user$ | async as user; else loggedOut" >
+    <span>{{ user.username }}</span>
+    <button (click)="logout()">Logout</button>
+  </div>
+  <ng-template #loggedOut>
+    <div class="user-actions">
+      <button routerLink="/login" class="login-btn">Login</button>
+    </div>
+  </ng-template>
+</header>

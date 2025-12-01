@@ -1,0 +1,33 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 2rem;
+  border: 1px solid black;
+}
+.heading {
+  font-weight: bold;
+  font-size: 1.3rem;
+}
+nav a {
+  text-decoration: none;
+  margin-right: 2rem;
+  color: #222;
+}
+.user-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+button {
+  background: none;
+  border: 1px solid black;
+  border-radius: 3px;
+  padding: 0.4rem 1rem;
+  cursor: pointer;
+}
+.login-btn {
+  text-decoration: none;
+  cursor: pointer;
+  color: #222;
+}
